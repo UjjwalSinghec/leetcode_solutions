@@ -8,13 +8,7 @@ public:
         }
         while(low<=high){
             int mid=low+(high-low)/2;
-            if(letters[mid]==target){
-                while(letters[mid]==target){
-                    mid++;
-                }
-                return letters[mid];
-            }
-            else if(letters[mid]<target){
+            if(letters[mid]<=target){
                 low=mid+1;
             }
             else{

@@ -1,19 +1,24 @@
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
-        sort(nums.begin(),nums.end());
-        int number=0;
-        if(nums[0]!=0){
-            return 0;
-        }
-        for(int i=1;i<nums.size();i++){
-            if(nums[i-1]+1!=nums[i]){
-                number=i;
-                break;
+        int n=nums.size();
+        int i=0;
+        while(i<n){
+            int a=nums[i];
+            if(a==n){
+                i++;
+            }
+            else if(a!=i){
+                swap(nums[i],nums[a]);
+            }
+            if(a==i){
+                i++;
             }
         }
-        if(number!=0){
-            return number;
+        for(int i=0;i<n;i++){
+            if(nums[i]!=i){
+                return i;
+            }
         }
         return nums.size();
     }

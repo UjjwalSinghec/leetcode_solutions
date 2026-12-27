@@ -1,15 +1,11 @@
 class Solution {
 public:
     vector<int> runningSum(vector<int>& nums) {
-        vector<int> v;
-        int n=nums.size();
-        if(n==0){
-            return v;
-        }
+        vector<int> v(nums.size());
         int sum=0;
-        for(int i=0;i<n;i++){
+        for(int i=0;i<nums.size();i++){
             sum+=nums[i];
-            v.push_back(sum);
+            v[i]=sum;
         }
         return v;
     }
